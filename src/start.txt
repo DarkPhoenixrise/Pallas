@@ -1,0 +1,22 @@
+pip install pymupdf chromadb ollama python-docx langchain-text-splitters rank-bm25
+
+!apt-get update
+!apt-get install -y zstd
+
+# 1. Install Ollama in the background
+!curl -fsSL https://ollama.com/install.sh | sh
+
+# 2. Launch Ollama background service
+import subprocess
+import time
+subprocess.Popen(["ollama", "serve"])
+time.sleep(3) # Give it a second to wake up
+
+# 3. Pull your text and embedding models
+!ollama pull llama3
+!ollama pull nomic-embed-text
+
+# 4. Install your Python packages
+!pip install pypdf chromadb ollama
+
+!ollama pull qwen3:8b
