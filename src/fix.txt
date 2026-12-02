@@ -1,0 +1,14 @@
+# 1. Kill any dead or stuck instances
+!pkill ollama
+
+# 2. Restart it explicitly mapping the GPU drivers
+import subprocess
+import os
+import time
+
+os.environ["CUDA_VISIBLE_DEVICES"] = "0"
+subprocess.Popen(["ollama", "serve"], env=os.environ)
+
+# Give it 5 full seconds to fully spin up and bind to VRAM
+time.sleep(5)
+print("Ollama service has been successfully restarted!")
